@@ -34,7 +34,7 @@ Create deep-form content and generate instant AI summaries using Google Gemini.
 
 ## 🌟 Key Features
 
-- **🔐 Enterprise RBAC**: Granular control with `User` and `Admin` roles. Ownership-based permissions ensure that users can manage their own content while admins oversee the entire ecosystem.
+- **🔐 Data Privacy & Ownership**: Advanced RBAC ensures that regular users can only see and manage their own articles. Admins maintain full visibility and moderation capabilities across the entire platform.
 - **✨ AI Synthesis**: One-click article summarization powered by Google Gemini AI (Configurable Model), extracting key insights in seconds.
 - **💎 Premium UX**: State-of-the-art dark theme with glassmorphism, fluid animations (Framer Motion), and a responsive layout designed for high-performance interaction.
 - **📚 Smart Library**: Efficiently organize intelligence with tags, instant search, and semantically optimized article views.

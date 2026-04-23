@@ -15,9 +15,17 @@ export const createArticle = async (req, res) => {
 
 export const getArticles = async (req, res) => {
   try {
-    const articles = await Article.find().populate("createdBy", "name email");
+    let query = {};
+    
+    // Privacy: Only show own articles for non-admins
+    if (req.user.role !== "admin") {
+      query = { createdBy: req.user._id };
+    }
+
+    const articles = await Article.find(query).populate("createdBy", "name email");
     res.json(articles);
-  } catch {
+  } catch (err) {
+    console.error("Fetch articles error:", err);
     res.status(500).json({ message: "Failed to fetch articles" });
   }
 };
@@ -33,8 +41,14 @@ export const getArticle = async (req, res) => {
       return res.status(404).json({ message: "Article not found" });
     }
 
+    // Privacy: Check if user is owner or admin
+    if (article.createdBy._id.toString() !== req.user._id.toString() && req.user.role !== "admin") {
+      return res.status(403).json({ message: "Forbidden: You do not have access to this article" });
+    }
+
     res.json(article);
-  } catch {
+  } catch (err) {
+    console.error("Fetch article error:", err);
     res.status(500).json({ message: "Failed to fetch article" });
   }
 };
