@@ -65,10 +65,24 @@ export const updateArticle = async (req, res) => {
 
 export const deleteArticle = async (req, res) => {
   try {
+    const article = await Article.findById(req.params.id);
+
+    if (!article) {
+      return res.status(404).json({ message: "Article not found" });
+    }
+
+    // RBAC: Check ownership or Admin status
+    if (
+      article.createdBy.toString() !== req.user._id.toString() &&
+      req.user.role !== "admin"
+    ) {
+      return res.status(403).json({ message: "Forbidden: You can only delete your own articles" });
+    }
+
     await Article.findByIdAndDelete(req.params.id);
-    res.json({ message: "Deleted" });
-  } catch {
-    res.status(500).json({ message: "Failed to delete article" });
+    res.json({ message: "Article deleted successfully" });
+  } catch (err) {
+    res.status(500).json({ message: "Failed to delete article", error: err.message });
   }
 };
 

@@ -17,7 +17,7 @@ router.post("/", protect, createArticle);
 router.get("/", protect, getArticles);
 router.get("/:id", protect, getArticle);
 router.put("/:id", protect, updateArticle);
-router.delete("/:id", protect, authorize("admin"), deleteArticle);
+router.delete("/:id", protect, deleteArticle);
 router.post("/:id/summarize", protect, summarizeArticle);
 
 export default router;

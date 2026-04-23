@@ -7,7 +7,9 @@ const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
 export const summarizeWithGemini = async (text) => {
   try {
-    const model = genAI.getGenerativeModel({ model: "gemini-1.5-flash" });
+    const model = genAI.getGenerativeModel({ 
+      model: process.env.GEMINI_MODEL || "gemini-1.5-flash" 
+    });
 
     const result = await model.generateContent(
       `Summarize the following text in a concise way:\n\n${text}`

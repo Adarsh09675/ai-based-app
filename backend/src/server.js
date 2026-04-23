@@ -11,7 +11,8 @@ dotenv.config({ path: path.join(__dirname, "../.env") });
 import app from "./app.js";
 import { connectDB } from "./config/db.js";
 
-console.log("OPENAI KEY:", process.env.OPENAI_API_KEY ? "LOADED" : "NOT LOADED");
+console.log("GEMINI KEY:", process.env.GEMINI_API_KEY ? "LOADED" : "NOT LOADED");
+console.log("GEMINI MODEL:", process.env.GEMINI_MODEL || "gemini-1.5-flash");
 
 connectDB();
 
